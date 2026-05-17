@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel Free Fire Web - GitHub IA</title>
+  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Painel Free Fire Web - GitHub IA</h1>
+      <p>Carregue scripts do GitHub e envie via ADB WiFi para Android.</p>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-dot" id="connection-dot"></span>
+        <strong>Status:</strong>
+        <span id="connection-status">Desconectado</span>
+      </div>
+      <div class="status-item">
+        <strong>Dispositivo:</strong>
+        <span id="device-name">Nenhum</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="device-ip">IP do dispositivo Android:</label>
+      <input id="device-ip" type="text" placeholder="192.168.0.101:5555" />
+      <button class="btn" id="connect-btn">Conectar</button>
+      <button class="btn btn-danger" id="disconnect-btn">Desconectar</button>
+    </div>
+
+    <div class="github-section">
+      <h2>Repositórios GitHub</h2>
+      <div id="repo-list"></div>
+      <div class="script-list" id="script-list"></div>
+    </div>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>Script selecionado</h3>
+        <div class="control-group">
+          <label for="script-name">Nome do script</label>
+          <input id="script-name" type="text" readonly />
+        </div>
+        <div class="control-group">
+          <label for="script-language">Linguagem</label>
+          <select id="script-language">
+            <option value="lua">Lua</option>
+            <option value="js">JavaScript</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="script-content">Conteúdo do script</label>
+          <textarea id="script-content" rows="12"></textarea>
+        </div>
+        <button class="btn" id="run-script-btn">Enviar e executar</button>
+      </div>
+
+      <div class="cheat-card">
+        <h3>Logs</h3>
+        <div class="logs" id="logs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
